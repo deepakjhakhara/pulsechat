@@ -348,21 +348,21 @@ function App() {
       const oscillator = ctx.createOscillator();
       const gain = ctx.createGain();
 
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(740, ctx.currentTime);
+      oscillator.type = 'triangle';
+      oscillator.frequency.setValueAtTime(850, ctx.currentTime);
       oscillator.frequency.exponentialRampToValueAtTime(
-        1040,
-        ctx.currentTime + 0.075
+        1250,
+        ctx.currentTime + 0.10
       );
 
       gain.gain.setValueAtTime(
-        (volumeRef.current / 100) * 0.12,
+        (volumeRef.current / 100) * 0.35,
         ctx.currentTime
       );
 
       gain.gain.exponentialRampToValueAtTime(
         0.001,
-        ctx.currentTime + 0.16
+        ctx.currentTime + 0.22
       );
 
       oscillator.connect(gain);
@@ -766,3 +766,6 @@ function App() {
 }
 
 export default App;
+exp
+
+
