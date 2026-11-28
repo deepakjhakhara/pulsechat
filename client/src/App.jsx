@@ -333,47 +333,14 @@ function App() {
 
   // Existing notification sound.
   function playPop() {
-    if (!soundRef.current) return;
+  if (!soundRef.current) return;
 
-    try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-
-      if (!audioRef.current) {
-        audioRef.current = new AudioContext();
-      }
-
-      const ctx = audioRef.current;
-      if (ctx.state === 'suspended') ctx.resume();
-
-      const oscillator = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      oscillator.type = 'triangle';
-      oscillator.frequency.setValueAtTime(850, ctx.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(
-        1250,
-        ctx.currentTime + 0.10
-      );
-
-      gain.gain.setValueAtTime(
-        (volumeRef.current / 100) * 0.35,
-        ctx.currentTime
-      );
-
-      gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        ctx.currentTime + 0.22
-      );
-
-      oscillator.connect(gain);
-      gain.connect(ctx.destination);
-
-      oscillator.start();
-      oscillator.stop(ctx.currentTime + 0.17);
-    } catch {
-      // Browser may block audio until user interaction.
-    }
-  }
+  const audio = new Audio('/sounds/pulsechat-notification.wav');
+  audio.volume = volumeRef.current / 100;
+  audio.play().catch(error => {
+    console.warn('Notification sound could not play:', error);
+  });
+}
 
   const connect = () => {
     window.location.href = `${API}/auth/google`;
@@ -766,6 +733,6 @@ function App() {
 }
 
 export default App;
-exp
+
 
 
